@@ -1,0 +1,101 @@
+/* Zendesk Utilities — injected styles */
+
+/* Hard reset so Zendesk's global button styles can't bleed in */
+#zde-search-btn,
+.zde-copy-btn {
+  box-sizing: border-box !important;
+  font-size: 0 !important;
+  /* prevent inherited text from expanding height */
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  outline: none !important;
+  user-select: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* At rest: invisible — looks like empty space, matching Zendesk's icon buttons */
+.zde-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  margin: 0 2px !important;
+  background: transparent !important;
+  border-radius: 4px !important;
+
+  /* Inherit Zendesk's text color and use opacity for the dimmed look */
+  color: inherit !important;
+  opacity: 0.5 !important;
+
+  cursor: pointer !important;
+  position: relative !important;
+  vertical-align: middle !important;
+  transition: background 120ms ease-out, opacity 120ms ease-out, transform 120ms ease-out !important;
+}
+
+/* Hover: matches Zendesk native header icon button hover */
+.zde-btn:hover {
+  /* Neutral semi-transparent grey works seamlessly on both light and dark headers */
+  background: rgba(128, 128, 128, 0.15) !important;
+  opacity: 1 !important;
+}
+
+.zde-btn:active {
+  transform: scale(0.92) !important;
+  background: rgba(128, 128, 128, 0.25) !important;
+}
+
+/* SVG fills the button; explicit size is set in JS via getBoundingClientRect */
+.zde-btn svg {
+  display: block !important;
+  pointer-events: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* Copy button: pull SVG to 55% of button size so it sits proportionally */
+.zde-copy-btn svg {
+  width: 55% !important;
+  height: 55% !important;
+}
+
+/* ── "Copied!" tooltip ────────────────────────────────────────────────────── */
+/* Body-appended + position:fixed so it can't be clipped by overflow:hidden  */
+.zde-tooltip {
+  position: fixed !important;
+  white-space: nowrap !important;
+  background: #1A1A1F !important;
+  border: 1px solid #3D3D47 !important;
+  border-radius: 4px !important;
+  color: #E8E8EE !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.4 !important;
+  padding: 4px 8px !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity 120ms ease-out !important;
+  z-index: 2147483647 !important;
+  transform: translateX(-50%) translateY(-100%) !important;
+  text-transform: none !important;
+}
+
+.zde-tooltip::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  border: 4px solid transparent !important;
+  border-top-color: #3D3D47 !important;
+}
+
+.zde-tooltip--visible {
+  opacity: 1 !important;
+}

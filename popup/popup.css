@@ -1,0 +1,191 @@
+/* Popup — Linear design system */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary:    #0F0F10;
+  --bg-secondary:  #1A1A1F;
+  --bg-elevated:   #222228;
+  --border:        #2E2E35;
+  --border-strong: #3D3D47;
+  --accent:        #5E6AD2;
+  --accent-hover:  #6E7AE2;
+  --accent-subtle: rgba(94, 106, 210, 0.15);
+  --text-primary:  #E8E8EE;
+  --text-secondary:#8A8A9A;
+  --text-tertiary: #55555F;
+  --success:       #26C281;
+  --radius:        8px;
+}
+
+html { width: 260px; }
+
+body {
+  width: 260px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 11px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.header-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── Main ────────────────────────────────────────────────────────────────── */
+main {
+  padding: 12px 14px;
+}
+
+section { display: flex; flex-direction: column; gap: 4px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+
+/* ── Option rows ─────────────────────────────────────────────────────────── */
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+  background: transparent;
+}
+
+.option:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+/* active/selected state toggled via JS */
+.option.is-selected {
+  background: var(--accent-subtle);
+  border-color: rgba(94, 106, 210, 0.35);
+}
+
+.radio-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.radio-wrap input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.radio-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  transition: border-color 120ms ease-out, background 120ms ease-out;
+  pointer-events: none;
+  position: relative;
+}
+
+.radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 120ms ease-out;
+}
+
+.option.is-selected .radio-dot {
+  border-color: var(--accent);
+  background: transparent;
+}
+
+.option.is-selected .radio-dot::after {
+  transform: scale(1);
+}
+
+.option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.option-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.option-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.option-desc kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 10px;
+  padding: 0 4px;
+  color: var(--text-secondary);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+footer {
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--border);
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+#status {
+  font-size: 11px;
+  color: var(--success);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+#status.visible {
+  opacity: 1;
+}

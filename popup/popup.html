@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zendesk Utilities</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="header-icon" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Zendesk Utilities</span>
+  </header>
+
+  <main>
+    <section>
+      <p class="section-label">Search Button Behavior</p>
+
+      <label class="option" id="opt-tab">
+        <span class="radio-wrap">
+          <input type="radio" name="searchMode" value="tab" />
+          <span class="radio-dot"></span>
+        </span>
+        <span class="option-body">
+          <span class="option-title">Open search tab</span>
+          <span class="option-desc">Opens a new search workspace tab — same as clicking&nbsp;<kbd>+</kbd>&nbsp;→&nbsp;Search</span>
+        </span>
+      </label>
+
+      <label class="option" id="opt-box">
+        <span class="radio-wrap">
+          <input type="radio" name="searchMode" value="box" />
+          <span class="radio-dot"></span>
+        </span>
+        <span class="option-body">
+          <span class="option-title">Open search box</span>
+          <span class="option-desc">Toggles the search overlay in the current view</span>
+        </span>
+      </label>
+    </section>
+  </main>
+
+  <footer>
+    <span id="status" aria-live="polite"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
