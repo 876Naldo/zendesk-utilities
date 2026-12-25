@@ -33,8 +33,11 @@ This is a vanilla JS browser extension (Manifest V3). No build tools or dependen
 
 ## Reporting Issues
 
+Issues are public. Before posting, remove Zendesk subdomains, ticket numbers and customer details from text, screenshots and logs.
+
 Include:
+
 - Browser and version
-- Zendesk page URL where the issue occurs
+- Type of Zendesk page where the issue occurs (for example, ticket view or search tab), not its URL
 - Steps to reproduce
 - Expected vs actual behavior
