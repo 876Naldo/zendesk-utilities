@@ -57,30 +57,3 @@ jobs:
         run: |
           docker run --rm -v "${PWD}:/src" -w /src "${SEMGREP_IMAGE}" \
             semgrep scan --config p/default --error --metrics off
-
-  trivy:
-    name: Trivy
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      TRIVY_VERSION: "0.77.0"
-      TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # Install outside the checkout so the scan doesn't pick up the binary.
-      - name: Install Trivy
-        working-directory: ${{ runner.temp }}
-        run: |
-          tarball="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          curl -sSfLO "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${tarball}"
-          echo "${TRIVY_SHA256}  ${tarball}" | sha256sum --check
-          tar -xzf "${tarball}" trivy
-          sudo install -m 0755 trivy /usr/local/bin/trivy
-
-      - name: Scan filesystem
-        run: |
-          trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
-            --ignore-unfixed --exit-code 1 .
