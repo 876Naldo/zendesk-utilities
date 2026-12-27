@@ -2,6 +2,8 @@
 
 A lightweight browser extension that adds two quality-of-life tools to Zendesk's Agent Workspace.
 
+Read the [case study](https://www.ronaldoparson.com/blog/zendesk-utilities) for why I built it and how it works.
+
 ---
 
 ## Features
